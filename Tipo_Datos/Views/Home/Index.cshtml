@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}
+
+<!-- Estilos locales: son autónomos y no rompen nada -->
+<style>
+    :root{
+      --primary:#0d6efd;
+      --muted:#6c757d;
+      --bg-card: #ffffff;
+      --glass: rgba(13,110,253,0.06);
+    }
+
+    /* Contenedor central */
+    .home-hero {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 12px;
+    }
+
+    .hero-card{
+      width:100%;
+      max-width:980px;
+      border-radius:14px;
+      padding:28px;
+      background: linear-gradient(180deg, var(--bg-card), color-mix(in srgb, var(--bg-card), #f6f9ff 8%));
+      box-shadow: 0 12px 40px rgba(6,20,37,0.08);
+      transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms;
+    }
+    .hero-card:hover{ transform: translateY(-6px); box-shadow: 0 22px 60px rgba(6,20,37,0.12); }
+
+    .hero-title{ font-size:2.25rem; margin:0 0 .25rem 0; font-weight:700; }
+    .hero-sub{ color:var(--muted); margin-bottom:16px; }
+
+    .hero-actions{ margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; }
+
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(13,110,253,0.12);
+      color:var(--primary);
+      padding:.5rem .9rem;
+      border-radius:10px;
+      font-weight:600;
+      transition: all 160ms;
+    }
+    .btn-primary-ghost{
+      background: linear-gradient(90deg,var(--primary), #0b5ed7);
+      color:#fff;
+      padding:.5rem .9rem;
+      border-radius:10px;
+      border:none;
+      box-shadow: 0 8px 28px rgba(13,110,253,0.12);
+    }
+
+    .meta-row{ display:flex; gap:18px; margin-top:18px; flex-wrap:wrap; }
+    .meta-item{ padding:10px 14px; border-radius:10px; background:var(--glass); color:var(--primary); font-weight:600; }
+
+    /* Mobile tweaks */
+    @@media (max-width:640px) {
+      .hero-card{ padding:18px; }
+      .hero-title{ font-size:1.6rem; }
+    }
+</style>
+
+<div class="home-hero">
+    <div class="hero-card">
+        <div class="d-flex align-items-start justify-content-between flex-column flex-md-row gap-3">
+            <div>
+                <h1 class="hero-title display-4">Welcome</h1>
+                <p class="hero-sub">Learn about <a href="https://learn.microsoft.com/aspnet/core" target="_blank" rel="noopener">building Web apps with ASP.NET Core</a>.</p>
+
+                <div class="hero-actions">
+                    <a class="btn-primary-ghost" href="https://learn.microsoft.com/aspnet/core" target="_blank" rel="noopener">
+                        Ir a docs
+                    </a>
+                    <button class="btn-ghost" id="quickTourBtn" type="button">Ver demo rápida</button>
+                </div>
+
+                <div class="meta-row" aria-hidden="true">
+                    <div class="meta-item">• Diseño moderno</div>
+                    <div class="meta-item">• Responsive</div>
+                    <div class="meta-item">• Sin dependencias extras</div>
+                </div>
+            </div>
+
+            <div class="d-none d-md-block" style="min-width:210px; text-align:right;">
+                <!-- Elemento visual decorativo -->
+                <svg width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 8px 20px rgba(13,110,253,0.12)); border-radius:12px;">
+                    <rect x="4" y="4" width="172" height="112" rx="10" fill="#f3f9ff" />
+                    <path d="M18 86 L40 44 L66 76 L90 36 L134 98" stroke="#0d6efd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pequeña interacción visual, opcional y segura -->
+<script>
+    document.getElementById('quickTourBtn')?.addEventListener('click', function(){
+      // animación visual simple: pulsar el botón despliega un toast temporal
+      const t = document.createElement('div');
+      t.textContent = 'Demo: Este es tu Home — diseño solo visual.';
+      t.style.position='fixed';
+      t.style.right='20px';
+      t.style.bottom='20px';
+      t.style.background='linear-gradient(90deg,#0d6efd,#0b5ed7)';
+      t.style.color='#fff';
+      t.style.padding='10px 16px';
+      t.style.borderRadius='10px';
+      t.style.boxShadow='0 8px 24px rgba(13,110,253,0.14)';
+      t.style.zIndex=9999;
+      document.body.appendChild(t);
+      setTimeout(()=> t.remove(), 2500);
+    });
+</script>

@@ -1,0 +1,582 @@
+/* =========================
+   UI PRO — Glassmorphism (correcciones no invasivas)
+   Compatible con Bootstrap
+   ========================= */
+
+/* ---------- Variables globales ---------- */
+:root {
+    --bg: #0b1220;
+    --surface: rgba(255,255,255,0.03);
+    --surface-02: rgba(255,255,255,0.02);
+    --glass-contrast: rgba(255,255,255,0.06);
+    --text: #e6eef8;
+    --muted: #9aa8bf;
+    --primary: #3b82f6;
+    --primary-700: #1e4ed8;
+    --accent: #34d399;
+    --danger: #ff6b6b;
+    --card-shadow: 0 18px 40px rgba(2,6,23,0.55);
+    --soft-shadow: 0 8px 28px rgba(2,6,23,0.35);
+    --radius: 14px;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --z-navbar: 2000;
+    --z-sidebar: 2050;
+    --z-modal: 3000;
+    --z-toast: 3500;
+    --footer-height: 86px;
+    --surface-fallback: rgba(255,255,255,0.03);
+}
+
+    /* Light theme overrides */
+    :root[data-theme="light"] {
+        --bg: #f7fbff;
+        --surface: rgba(255,255,255,0.9);
+        --surface-02: rgba(255,255,255,0.96);
+        --glass-contrast: rgba(2,6,23,0.04);
+        --text: #0f1724;
+        --muted: #6c757d;
+        --card-shadow: 0 10px 30px rgba(2,6,23,0.06);
+    }
+
+/* ---------- Layout wrappers recomendados ----------
+   Envuelve tu markup así (si no lo tienes aún):
+   <body>
+     <div class="app-root">
+       <header class="navbar">...</header>
+       <main class="content center-max"> ... </main>
+       <footer class="site-footer">...</footer>
+     </div>
+   </body>
+----------------------------------------------*/
+
+.brand-badge-premium {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    /* Glassmorphism premium */
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    /* Borde sutil y luminoso */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    /* Sombra para dar profundidad */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.15) inset;
+    color: var(--text, #fff); /* Se adapta al tema */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+    .brand-badge-premium:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 255, 255, 0.2) inset;
+    }
+
+/* ---------- Reset y global ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+    -webkit-overflow-scrolling: touch;
+}
+
+@media(min-width:768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Consolidado body (fallback para color-mix no disponible) */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter","Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg);
+    color: var(--text);
+}
+
+    /* Solo para tema oscuro */
+    body.theme-dark {
+        background-image: linear-gradient( 180deg, rgba(11, 18, 32, 1) 0%, rgba(11, 18, 32, 0.96) 100% );
+    }
+
+    /* Solo para tema claro */
+    body.theme-light {
+        background-image: none; /* O un degradado claro */
+    }
+
+/* Aplicar overflow-x hidden sólo al root de la app para evitar scroll horizontal molesto */
+.app-root {
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* main grow */
+.content {
+    flex: 1 0 auto;
+    width: 100%;
+    padding: 3rem 1rem;
+    box-sizing: border-box;
+}
+
+/* ancho centrado y coherente entre form y footer */
+.center-max {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---------- Glass utilities (con fallback color-mix) ---------- */
+.glass {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface), #fff 6%), var(--surface));
+    border: 1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px) saturate(1.05);
+    -webkit-backdrop-filter: blur(8px) saturate(1.05);
+    box-shadow: var(--soft-shadow);
+    border-radius: var(--radius);
+}
+
+@supports not (color: color-mix(in srgb, white 50%, black 50%)) {
+    .glass {
+        background: linear-gradient(180deg, var(--surface-fallback), var(--surface));
+    }
+}
+
+.glass-strong {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px) saturate(1.08);
+    -webkit-backdrop-filter: blur(10px) saturate(1.08);
+    box-shadow: var(--card-shadow);
+    border-radius: calc(var(--radius) + 2px);
+}
+
+/* ---------- Forms / inputs ---------- */
+form {
+    max-width: 560px;
+    margin: 28px auto;
+    padding: 1.75rem;
+    border-radius: calc(var(--radius) - 2px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: var(--soft-shadow);
+    transition: transform .18s var(--ease), box-shadow .2s var(--ease);
+}
+
+    form:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--card-shadow);
+    }
+
+/* Mantener compatibilidad con .form-control de Bootstrap pero mejorar focus */
+.form-control {
+    border-radius: 10px;
+    padding: .68rem .9rem;
+    border: 1px solid rgba(255,255,255,0.04);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color: var(--text);
+    transition: box-shadow .18s var(--ease), border-color .18s var(--ease), transform .12s ease;
+}
+
+    .form-control::placeholder {
+        color: var(--muted);
+    }
+    /* usar focus-visible en lugar de focus global (mejora accesibilidad) */
+    .form-control:focus-visible {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 8px 30px rgba(59,130,246,0.12);
+        transform: translateY(-1px);
+    }
+
+    .form-control.dark-input {
+        background: rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.04);
+    }
+
+/* Labels */
+label {
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: .35rem;
+    display: block;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 12px;
+    padding: .55rem .95rem;
+    transition: transform .12s var(--ease), box-shadow .12s var(--ease);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--primary-700));
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 12px 36px rgba(59,130,246,0.12);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 44px rgba(59,130,246,0.18);
+    }
+
+.btn-secondary {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.03);
+}
+/* Base sin cambios, hereda de .btn y .btn-outline-light */
+
+
+
+/* Small helpers */
+.elevated {
+    box-shadow: var(--card-shadow);
+    border-radius: calc(var(--radius) - 2px);
+}
+
+.padded {
+    padding: 1rem;
+}
+
+/* ---------- Navbar / Sidebar (no invasivo) ---------- */
+.navbar, .navbar-top {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-navbar);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: .6rem 1rem;
+    gap: 1rem;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--surface, rgba(255,255,255,0.03)), rgba(255,255,255,1) 4%), color-mix(in srgb, var(--surface, rgba(255,255,255,0.03)), rgba(255,255,255,1) 2%));
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px) saturate(1.06);
+    -webkit-backdrop-filter: blur(8px) saturate(1.06);
+    transition: padding .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease);
+    box-shadow: 0 6px 22px rgba(2,6,23,0.28);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .navbar, .navbar-top {
+        background: linear-gradient(180deg, rgba(11,18,32,0.85), rgba(11,18,32,0.75));
+    }
+}
+
+.navbar .navbar-brand, .navbar-top .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .15rem .35rem;
+    border-radius: 10px;
+}
+
+.navbar .nav-link, .navbar-top .nav-link {
+    color: var(--text);
+    opacity: .88;
+    font-weight: 600;
+    padding: .45rem .6rem;
+    border-radius: 8px;
+}
+
+    .navbar .nav-link:hover, .navbar-top .nav-link:hover {
+        color: #fff;
+        background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+        transform: translateY(-2px);
+    }
+
+    .navbar .nav-link.active, .navbar-top .nav-link.active {
+        color: var(--primary);
+        background: linear-gradient(90deg, color-mix(in srgb,var(--primary), #fff 6%), rgba(255,255,255,0.02));
+        box-shadow: 0 8px 28px rgba(59,130,246,0.08);
+    }
+
+/* scrolled state (activar con JS) */
+.navbar--scrolled, .navbar-top--scrolled {
+    padding: .35rem .9rem;
+    box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+    background: linear-gradient(180deg, color-mix(in srgb,var(--surface), #000 6%), color-mix(in srgb,var(--surface), #000 2%));
+}
+
+/* focus-visible para enlaces y botones del navbar */
+.navbar .nav-link:focus-visible, .navbar-top .nav-link:focus-visible, .navbar .btn:focus-visible, .navbar-top .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.16rem rgba(59,130,246,0.14), 0 0 0 0.28rem rgba(255,255,255,0.02);
+    border-radius: 8px;
+}
+
+/* Sidebar (si existe) */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-right: 1px solid rgba(255,255,255,0.03);
+    height: 100vh;
+    padding: 1rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-shadow: 4px 0 24px rgba(2,6,23,0.45);
+    z-index: var(--z-sidebar);
+}
+
+/* Parche no invasivo: si sidebar está hidden/collapsed eliminar desplazamiento causado por .has-sidebar */
+@media (min-width: 992px) {
+    body.has-sidebar .sidebar[aria-hidden="true"],
+    body.has-sidebar .sidebar.collapsed,
+    body.has-sidebar .sidebar.hidden {
+        display: none !important;
+    }
+
+        body.has-sidebar .sidebar[aria-hidden="true"] ~ .navbar,
+        body.has-sidebar .sidebar[aria-hidden="true"] ~ .content,
+        body.has-sidebar .sidebar[aria-hidden="true"] ~ .site-footer {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+        }
+}
+
+/* ---------- Cards / tables ---------- */
+.card-pro {
+    padding: 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface), color-mix(in srgb,var(--surface),#000 2%));
+    box-shadow: var(--card-shadow);
+}
+
+@supports not (color: color-mix(in srgb, white 50%, black 50%)) {
+    .card-pro {
+        background: linear-gradient(180deg, var(--surface-fallback), var(--surface));
+    }
+}
+
+.table-custom {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(2,6,23,0.32);
+}
+
+    .table-custom thead th {
+        background: linear-gradient(90deg, color-mix(in srgb,var(--surface),#fff 6%), var(--surface));
+        color: var(--muted);
+    }
+
+/* ---------- Modales ---------- */
+.modal-backdrop {
+    background: rgba(2,6,23,0.55) !important;
+    backdrop-filter: blur(2px);
+    z-index: calc(var(--z-modal) - 10) !important;
+}
+
+.modal {
+    z-index: var(--z-modal) !important;
+}
+
+    .modal.fade .modal-dialog {
+        transform: translateY(12px);
+        transition: transform .28s var(--ease), opacity .18s var(--ease);
+    }
+
+    .modal.show .modal-dialog {
+        transform: translateY(0);
+    }
+
+.modal-dialog {
+    max-width: 720px;
+    margin: 1.75rem auto;
+}
+
+.modal-content {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    box-shadow: 0 30px 70px rgba(2,6,23,0.6);
+    backdrop-filter: blur(10px) saturate(1.05);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    overflow: hidden;
+    color: var(--text);
+}
+
+/* ---------- Dropdowns / tooltips / toasts ---------- */
+.dropdown-menu, .popover {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 12px 32px rgba(2,6,23,0.36);
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+}
+
+.popover-header {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.tooltip-inner {
+    background: rgba(0,0,0,0.82);
+    color: #fff;
+    border-radius: 6px;
+    padding: .35rem .5rem;
+}
+
+.toast {
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 34px rgba(2,6,23,0.5);
+}
+
+/* ---------- Responsive modal tweaks ---------- */
+@media (max-width:576px) {
+    .modal-dialog {
+        margin: 0.6rem;
+        max-width: calc(100% - 1.2rem);
+    }
+
+    .modal-content {
+        border-radius: 10px;
+    }
+}
+
+/* ---------- Accessibility: focus-visible en lugar de focus global ---------- */
+:focus-visible {
+    outline: none;
+}
+
+button:focus-visible, .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    box-shadow: 0 0 0 0.16rem rgba(59,130,246,0.14), 0 0 0 0.28rem rgba(255,255,255,0.02);
+    border-radius: 10px;
+}
+
+/* ---------- Helpers ---------- */
+.fade-in {
+    animation: fadeIn .36s var(--ease) both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.hidden-sm {
+    display: none;
+}
+
+@media(min-width:760px) {
+    .hidden-sm {
+        display: block;
+    }
+}
+
+/* ---------- Footer centrado y coherente ---------- */
+.site-footer {
+    padding: 1.25rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+    .site-footer .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+@media (max-width:767px) {
+    .site-footer .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ---------- Form card centrado y responsive ---------- */
+.form-wrapper, .glass-strong.card-pro {
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media(min-width:992px) {
+    .glass-strong.card-pro {
+        max-width: 600px;
+    }
+}
+
+/* ---------- Limpieza final (no intrusiva) ---------- */
+/* Evitar reglas globales raras que pueden afectar scrolling en iOS */
+html {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* NO usar * { -webkit-overflow-scrolling: auto; } globalmente (puede alterar experiencia en iOS) */
+/* Tarjeta con efecto glassmorphism adaptable */
+/* Variables locales para la tarjeta */
+.glass-card {
+    --glass-text-color: #222; /* texto oscuro para modo claro */
+    --glass-bg: rgba(255, 255, 255, 0.65); /* fondo claro */
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    color: var(--glass-text-color);
+}
+
+/* Modo oscuro: variables locales para la tarjeta */
+@media (prefers-color-scheme: dark) {
+    .glass-card {
+        --glass-text-color: #fff; /* texto claro */
+        --glass-bg: rgba(0, 0, 0, 0.3); /* fondo oscuro */
+        background: var(--glass-bg);
+        color: var(--glass-text-color);
+    }
+}
+
+/* Badge premium con degradado */
+.premium-badge {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #ff8a00, #da1b60);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Texto con degradado */
+.text-gradient {
+    background: linear-gradient(135deg, #ff8a00, #da1b60);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hover sutil para la tarjeta */
+.glass-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+}

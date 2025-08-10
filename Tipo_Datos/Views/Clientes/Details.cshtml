@@ -1,0 +1,43 @@
+﻿@model Tipo_Datos.Models.Entidades.ClientesModel
+@{
+    ViewData["Title"] = "Detalles Cliente";
+}
+
+<div class="card glass-card shadow-lg border-0 p-4">
+    <div class="d-flex align-items-center mb-4">
+        <div class="brand-badge premium-badge me-3">
+            @(
+                string.IsNullOrWhiteSpace(Model.Nombres)
+                ? "C"
+                : Model.Nombres.Trim().Split(' ')[0].Substring(0, 1).ToUpper()
+                )
+        </div>
+        <h2 class="m-0 fw-bold text-gradient">Detalles del Cliente</h2>
+    </div>
+
+    <dl class="row mb-0">
+        <dt class="col-sm-3 fw-semibold">Nombres</dt>
+        <dd class="col-sm-9">@Model.Nombres</dd>
+
+        <dt class="col-sm-3 fw-semibold">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3 fw-semibold">Teléfono</dt>
+        <dd class="col-sm-9">@Model.Telefono</dd>
+
+        <dt class="col-sm-3 fw-semibold">Dirección</dt>
+        <dd class="col-sm-9">@Model.Direccion</dd>
+
+        <dt class="col-sm-3 fw-semibold">Cédula / RUC</dt>
+        <dd class="col-sm-9">@Model.Cedula_RUC</dd>
+    </dl>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-outline-light px-4 btn-volver"
+           style="color:#ffb84d !important; border-color:#ffb84d !important;">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+
+
+    </div>
+</div>

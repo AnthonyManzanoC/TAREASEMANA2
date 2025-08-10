@@ -1,0 +1,143 @@
+﻿@model IEnumerable<Tipo_Datos.Models.Entidades.ClientesModel>
+@{
+    ViewData["Title"] = "Ventas - Lista de Clientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var total = Model?.Count() ?? 0;
+}
+
+<div class="card-pro mb-4">
+    <div class="d-flex align-items-center justify-content-between gap-3 flex-column flex-md-row">
+        <div>
+            <h1 class="h4 mb-0">Lista de Clientes</h1>
+            <small class="text-muted">Total: <strong>@total</strong> clientes</small>
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+            <form asp-action="Index" asp-controller="Clientes" method="get" class="d-flex search-form" style="width:320px">
+                <input name="q" class="form-control form-control-sm search-input" placeholder="Buscar por nombre, RUC o email..." />
+                <button class="btn btn-sm btn-outline-secondary ms-1" type="submit" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <a asp-action="Nuevo" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i> Crear Cliente
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla bonita y responsiva -->
+@if (Model == null || !Model.Any())
+{
+    <div class="card-pro text-center py-5">
+        <p class="mb-3 text-muted">No hay clientes registrados todavía.</p>
+        <a asp-action="Nuevo" class="btn btn-primary">Crear primer cliente</a>
+    </div>
+}
+else
+{
+    <div class="card-pro">
+        <div class="table-responsive">
+            <table class="table-custom w-100">
+                <thead>
+                    <tr>
+                        <th style="width:60px">#</th>
+                        <th>Cliente</th>
+                        <th>RUC / Cédula</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th style="width:220px">Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="brand-badge-premium">
+                                        @(
+                                            string.IsNullOrWhiteSpace(item.Nombres)
+                                            ? "C"
+                                            : item.Nombres.Trim().Split(' ')[0].Substring(0, 1).ToUpper()
+                                            )
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">@Html.DisplayFor(m => item.Nombres)</div>
+                                        <div class="small text-muted">Dirección: @item.Direccion</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark">@Html.DisplayFor(m => item.Cedula_RUC)</span>
+                            </td>
+                            <td>@Html.DisplayFor(m => item.Telefono)</td>
+                            <td>@Html.DisplayFor(m => item.Email)</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-outline-success" title="Editar">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Detalles">
+                                        <i class="fas fa-eye"></i> Detalles
+                                    </a>
+
+                                    <button class="btn btn-sm btn-outline-danger btn-delete" data-id="@item.Id" data-name="@item.Nombres" title="Eliminar">
+                                        <i class="fas fa-trash-alt"></i> Eliminar
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Modal de confirmación (no toca backend hasta que accedas a la vista Eliminar) -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteLabel">Confirmar eliminación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro que deseas eliminar al cliente <strong id="clienteName"></strong>?</p>
+                <p class="text-muted small">Esta acción puede ser irreversible según la lógica del servidor.</p>
+            </div>
+            <div class="modal-footer">
+                <a id="confirmDeleteLink" class="btn btn-danger">Sí, eliminar</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function(){
+            // Abrir modal y preparar link a la acción GET /Clientes/Eliminar/{id}
+            const modalEl = document.getElementById('confirmDeleteModal');
+            const clienteName = document.getElementById('clienteName');
+            const confirmLink = document.getElementById('confirmDeleteLink');
+
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    const name = btn.getAttribute('data-name') || 'este cliente';
+                    clienteName.textContent = name;
+                    // Redirige al GET de confirmación de eliminación; el controlador mostrará la vista donde se confirma el POST
+                    confirmLink.setAttribute('href', `@Url.Action("Eliminar", "Clientes")/${id}`);
+                    // mostrar modal
+                    const modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                });
+            });
+        })();
+    </script>
+}

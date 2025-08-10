@@ -1,0 +1,75 @@
+﻿@model Tipo_Datos.Models.Entidades.ClientesModel
+@{
+    ViewData["Title"] = "Nuevo";
+}
+
+<div class="app-root">
+    <header><!-- si tu layout no tiene header, omite --> </header>
+
+    <main class="content container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-9 col-lg-6">
+                <div class="glass-strong card-pro p-4">
+                    <h1 class="h4 mb-1">Nuevo Cliente</h1>
+                    <p class="text-muted mb-3">Registro</p>
+                    <hr />
+
+                    <form asp-action="Nuevo">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nombres" class="form-label"></label>
+                            <input asp-for="Nombres" class="form-control" />
+                            <span asp-validation-for="Nombres" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Telefono" class="form-label"></label>
+                            <input asp-for="Telefono" class="form-control" />
+                            <span asp-validation-for="Telefono" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Direccion" class="form-label"></label>
+                            <input asp-for="Direccion" class="form-control" />
+                            <span asp-validation-for="Direccion" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Cedula_RUC" class="form-label"></label>
+                            <input asp-for="Cedula_RUC" class="form-control" />
+                            <span asp-validation-for="Cedula_RUC" class="text-danger"></span>
+                        </div>
+
+                        @* Oculto: asignar valores en servidor o en controller antes de guardar *@
+                        <input asp-for="Create_At" type="hidden" />
+                        <input asp-for="Update_At" type="hidden" />
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" asp-for="isDelete" />
+                            <label class="form-check-label">@Html.DisplayNameFor(m => m.isDelete)</label>
+                        </div>
+
+                        <div class="d-flex justify-content-start">
+                            <button type="submit" class="btn btn-primary">Crear</button>
+                            <a asp-action="Index" class="btn btn-link ms-3">Volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
